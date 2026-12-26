@@ -1,0 +1,91 @@
+/* ==========================================================================
+   DESIGN TOKENS — "Logic & Lens" | Shaurya Khatri
+   Dark Luxury (Roast to Cream) + Optical Telemetry System
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Kugile Regular';
+  src: local('Kugile Regular'),
+       local('Kugile'),
+       url('../assets/fonts/Kugile-Regular.woff2') format('woff2'),
+       url('../assets/fonts/Kugile-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core Palette — Dark Luxury (Roast to Cream) */
+  --roast: #120B07;
+  --espresso: #1E130D;
+  --espresso-deep: #170E09;
+  --mocha: #4A3224;
+  --mocha-soft: rgba(74, 50, 36, 0.55);
+  --caramel: #B87A4B;
+  --caramel-soft: rgba(184, 122, 75, 0.25);
+  --amber: #D98A2B;
+  --amber-glow: rgba(217, 138, 43, 0.16);
+  --rec-red: #C84B31;
+  --cream: #F5ECE0;
+  --cream-muted: #C4B39E;
+  --cream-dim: rgba(245, 236, 224, 0.06);
+
+  /* Semantic Surface & Ink Mappings (Default: Dark Canvas) */
+  --surface-canvas: var(--roast);
+  --surface-elevated: var(--espresso);
+  --surface-glass: rgba(18, 11, 7, 0.78);
+  --ink-primary: var(--cream);
+  --ink-secondary: var(--cream-muted);
+  --ink-accent: var(--caramel);
+  --ink-focal: var(--amber);
+  --border-hairline: var(--mocha);
+  --border-subtle: rgba(74, 50, 36, 0.55);
+
+  /* Typography Families */
+  --font-display: 'Kugile Regular', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale (clamp) */
+  --text-hero: clamp(3rem, 6.2vw, 5.75rem);
+  --text-h2: clamp(2.1rem, 4.2vw, 3.65rem);
+  --text-h3: clamp(1.35rem, 2.2vw, 1.85rem);
+  --text-lead: clamp(1.1rem, 1.5vw, 1.35rem);
+  --text-body: clamp(0.95rem, 1.05vw, 1.05rem);
+  --text-sm: 0.875rem;
+  --text-mono: 0.75rem;
+  --text-micro: 0.6875rem;
+
+  /* Editorial Spacing & Grid */
+  --container-max: 1400px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-py: clamp(4.5rem, 9vw, 8.5rem);
+  --grid-gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  --nav-height: 68px;
+
+  /* Motion Curves (GPU-only choreography) */
+  --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 220ms;
+  --duration-med: 420ms;
+
+  /* Z-index Scale */
+  --z-grain: 5;
+  --z-hero-stage: 10;
+  --z-nav: 50;
+  --z-modal: 100;
+}
+
+/* Optional Light Editorial Section Mode */
+.section--cream {
+  --surface-canvas: var(--cream);
+  --surface-elevated: #EDE1D1;
+  --ink-primary: var(--roast);
+  --ink-secondary: var(--mocha);
+  --ink-accent: #8A5329;
+  --ink-focal: #9B5A12;
+  --border-hairline: rgba(74, 50, 36, 0.32);
+  --border-subtle: rgba(74, 50, 36, 0.2);
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+}

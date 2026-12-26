@@ -1,0 +1,416 @@
+/* ==========================================================================
+   BASE STYLES — Editorial Reset, Hairline Rules, SVG Film Grain, Focus
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--roast);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--roast);
+  color: var(--ink-primary);
+  min-height: 100vh;
+  overflow-x: clip;
+  position: relative;
+}
+
+img,
+svg,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Custom Selection */
+::selection {
+  background-color: var(--amber);
+  color: var(--roast);
+}
+
+/* Subtle Analog Film-Grain Overlay (SVG turbulence, GPU composite) */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-grain);
+  opacity: 0.038;
+  mix-blend-mode: overlay;
+}
+
+/* Accessible Skip Link & Focus Rings */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--gutter);
+  z-index: 200;
+  background: var(--cream);
+  color: var(--roast);
+  padding: 0.65rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--amber);
+  transition: transform var(--duration-fast) var(--ease-optical);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* Editorial Container & 12-Column Architecture */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-py);
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* Editorial Typography Helpers */
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-h2);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.display-heading em {
+  font-style: italic;
+  color: var(--caramel);
+  font-weight: 400;
+}
+
+.section--cream .display-heading em {
+  color: var(--ink-accent);
+}
+
+.mono-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mono-index::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background-color: var(--ink-focal);
+  flex-shrink: 0;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.prose-limit {
+  max-width: 64ch;
+  color: var(--ink-secondary);
+  font-size: var(--text-body);
+}
+
+/* Hairline Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.55rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-optical),
+    color var(--duration-fast) var(--ease-optical),
+    border-color var(--duration-fast) var(--ease-optical),
+    transform var(--duration-fast) var(--ease-optical);
+}
+
+.btn--primary {
+  background-color: var(--cream);
+  color: var(--roast);
+  border-color: var(--cream);
+}
+
+.btn--primary:hover {
+  background-color: var(--amber);
+  border-color: var(--amber);
+  color: var(--roast);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--cream);
+  border-color: var(--caramel);
+}
+
+.btn--outline:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+  background-color: rgba(217, 138, 43, 0.06);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Thin 1.25px Stroke SVG Icon Defaults */
+.icon-svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex-shrink: 0;
+}
+
+/* Sticky Minimal Glass Header */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: var(--z-nav);
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mocha);
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-med) var(--ease-optical),
+    transform var(--duration-med) var(--ease-optical);
+}
+
+.site-nav.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.site-nav__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.site-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+
+.site-nav__monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--caramel);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+  transition: border-color var(--duration-fast) var(--ease-optical);
+}
+
+.site-nav__brand:hover .site-nav__monogram {
+  border-color: var(--amber);
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+
+.site-nav__link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-muted);
+  padding-block: 0.35rem;
+  transition: color var(--duration-fast) var(--ease-optical);
+}
+
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-fast) var(--ease-optical);
+}
+
+.site-nav__link:hover,
+.site-nav__link.is-active {
+  color: var(--cream);
+}
+
+.site-nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.site-nav__toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--mocha);
+  color: var(--cream);
+}
+
+/* Mobile Nav Drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: var(--nav-height) 0 0 0;
+  background-color: rgba(18, 11, 7, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 48;
+  padding: 2rem var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 1px solid var(--mocha);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition:
+    opacity var(--duration-fast) var(--ease-optical),
+    transform var(--duration-fast) var(--ease-optical);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.mobile-drawer__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--cream);
+}
+
+.mobile-drawer__link span {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  color: var(--caramel);
+}
+
+@media (max-width: 900px) {
+  .site-nav__links {
+    display: none;
+  }
+
+  .site-nav__toggle {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-nav {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
